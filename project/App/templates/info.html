@@ -1,0 +1,148 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Info</title>
+    <style> 
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #8ec5fc, #e0c3fc);
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #001f54;
+    font-weight: 700;
+}
+
+h2 {
+    margin-top: 40px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #003f88;
+    color: white;
+    font-size: 16px;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f7ff;
+}
+
+tr:hover {
+    background-color: #d9e6ff;
+    transition: 0.3s;
+}
+
+li {
+    list-style-type: "✔ ";
+    font-size: 17px;
+    margin: 6px 0;
+    padding: 5px;
+}
+
+section {
+    background: white;
+    padding: 15px 20px;
+    margin: 20px auto;
+    width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+    <h1>All Student Info</h1>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Marks</th>
+            <th>Attendance</th>
+            <th>Year</th>
+            <th>City</th>
+            <th>Mentor</th>
+            <th>Fees Paid</th>
+        </tr>
+
+        {% for id in data %}
+        <tr>
+            <td>{{ id.name }}</td>
+            <td>{{ id.department }}</td>
+            <td>{{ id.marks }}</td>
+            <td>{{ id.attendence }}</td>
+            <td>{{ id.year }}</td>
+            <td>{{ id.city }}</td>
+            <td>{{ id.mentor }}</td>
+            <td>{{ id.fees_paid }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+ 
+    <h2>IT Department Students</h2>
+    {% for j in dep %}
+        <li>{{ j.name }} — {{ j.department }}</li>
+    {% endfor %}
+
+    <br><br>
+ 
+    <h2>Students Who Scored More Than 80</h2>
+    {% for j in mark %}
+        <li>{{ j.name }} — {{ j.marks }}</li>
+    {% endfor %}
+
+    <br><br>
+
+ 
+    <h2>Attendance Less Than 75</h2>
+    {% for j in attens %}
+        <li>{{ j.name }} — {{ j.attendence }}</li>
+    {% endfor %}
+
+    <br><br>
+
+     
+    <h2>Students from Coimbatore or Tiruppur</h2>
+    {% for j in city %}
+        <li>{{ j.name }} — {{ j.city }}</li>
+    {% endfor %}
+
+    <br><br>
+ 
+    <h2>Students Where Fees Paid &lt; Marks × 100</h2>
+    {% for j in fee_mark %}
+        <li>{{ j.name }} — {{ j.fees_paid }} (Marks: {{ j.marks }})</li>
+    {% endfor %}
+
+    <br><br>
+ 
+    <h2>Third Year Students</h2>
+    {% for j in year %}
+        <li>{{ j.name }} — Year: {{ j.year }}</li>
+    {% endfor %}
+
+</body>
+
+</html>

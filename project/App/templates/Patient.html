@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details</title>
+</head>
+<body>
+    <h1>🏥 Patient Details</h1>
+
+    <!-- Search form -->
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Search by name">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if search %}
+        <h3>🔍 Search Results:</h3>
+        {% for s in search %}
+            <p>{{ s.name }} - {{ s.disease }} - {{ s.status }}</p>
+        {% empty %}
+            <p>No patients found.</p>
+        {% endfor %}
+        <hr>
+    {% endif %}
+
+    <h3>All Patients:</h3>
+    {% for p in data %}
+        <p>{{ p.name }} - {{ p.doctor }} - {{ p.status }}</p>
+    {% endfor %}
+
+    <h3>Patients Older than 60:</h3>
+    {% for p in old_data %}
+        <p>{{ p.name }} ({{ p.age }})</p>
+    {% endfor %}
+
+    <h3>Patients under Dr.Ravi:</h3>
+    {% for p in doctor_data %}
+        <p>{{ p.name }}</p>
+    {% endfor %}
+
+    <h3>Currently Admitted Patients:</h3>
+    {% for p in admitted_data %}
+        <p>{{ p.name }} - {{ p.status }}</p>
+    {% endfor %}
+
+    <h3>High Bill Patients:</h3>
+    {% for p in high_bill %}
+        <p>{{ p.name }} - ₹{{ p.bill_amount }}</p>
+    {% endfor %}
+
+    <h3>Female Patients with Fever:</h3>
+    {% for p in female_fever %}
+        <p>{{ p.name }}</p>
+    {% endfor %}
+
+    <h3>All Unique Diseases:</h3>
+    {% for d in diseases %}
+        <p>{{ d }}</p>
+    {% endfor %}
+</body>
+</html>

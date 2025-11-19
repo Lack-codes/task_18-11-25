@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <html>
+<head><title>Dashboard</title></head>
+<body>
+
+<h1>Book Dashboard</h1>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Search by author">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<h3>📌 Available Books</h3>
+<ul>
+    {% for b in available_books %}
+        <li>{{ b.title }} - {{ b.author }}</li>
+    {% endfor %}
+</ul>
+
+<h3>📌 Books Ordered by Price (High → Low)</h3>
+<ul>
+    {% for b in ordered_books %}
+        <li>{{ b.title }} - ₹{{ b.price }}</li>
+    {% endfor %}
+</ul>
+
+<h3>📌 Category Count</h3>
+<ul>
+    {% for c in category_count %}
+        <li>{{ c.category }} : {{ c.total }}</li>
+    {% endfor %}
+</ul>
+
+<h3>📌 Average Price of Books</h3>
+<p>{{ avg_price.price__avg }}</p>
+
+<h3>📌 Total Books</h3>
+<p>{{ total_books }}</p>
+
+<h3>📌 Latest 5 Books</h3>
+<ul>
+    {% for b in latest_books %}
+        <li>{{ b.title }} ({{ b.published_date }})</li>
+    {% endfor %}
+</ul>
+
+<br>
+<a href="{% url 'show_books' %}">Back to Book List</a>
+
+</body>
+</html>
+
+</body>
+</html>

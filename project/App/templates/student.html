@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>student</h1>
+    {%for i in data %}
+    <li>Name : {{i.name}}
+        Age : {{i.age}}
+        Graed : {{i.grade}}
+        City : {{i.city}}
+
+    </li>
+    {% endfor %}
+
+    <h1>Filter</h1>
+
+     {%for i in new_data %}
+    <li>Name : {{i.name}}       
+        Graed : {{i.grade}}
+     
+    </li>
+    {% endfor %}
+
+     <h1>Order</h1>
+
+     {%for i in order %}
+    <li>Name : {{i.name}}       
+        Graed : {{i.grade}}
+     
+    </li>
+    {% endfor %}
+
+    <h1>Students search</h1>
+
+    <form method="post">
+        {%csrf_token%}
+       <input type="text" name="name">
+       <button>search</button>
+    </form>
+
+    {%for i in search %}
+    <li>Name : {{i.name}}       
+        Graed : {{i.grade}}
+     
+    </li>
+    {% endfor %}
+
+
+
+
+
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

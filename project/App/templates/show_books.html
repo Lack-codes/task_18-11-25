@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <html>
+<head>
+    <title>All Books</title>
+</head>
+<body>
+<h2>Book List</h2>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Search by author">
+    <button type="submit">Search</button>
+</form>
+
+<a href="{% url 'add_book' %}">Add New Book</a>
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Title</th><th>Author</th><th>Category</th><th>Price</th>
+        <th>Published</th><th>Available</th><th>Actions</th>
+    </tr>
+
+    {% for b in books %}
+    <tr>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.category }}</td>
+        <td>{{ b.price }}</td>
+        <td>{{ b.published_date }}</td>
+        <td>{{ b.is_available }}</td>
+        <td>
+            <a href="{% url 'edit_book' b.id %}">Edit</a> |
+            <a href="{% url 'delete_book' b.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{% url 'dashboard' %}">Go to Dashboard</a>
+
+</body>
+</html>
+    
+</body>
+</html>
+ 
+ 
